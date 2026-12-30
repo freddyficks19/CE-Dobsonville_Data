@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="split">
+  <header><h1>Attendance register</h1><p>Tell us who is coming, adults and kiddies.</p></header>
+  <form class="card" method="post">
+    <input type="hidden" name="token" value="{{ session.token }}">
+    <label>Number of adults <input name="adults" type="number" min="0" max="99" required value="{{ v.adults }}"></label>
+    <label>Adults’ names (one per line) <textarea name="adult_names" rows="3" maxlength="1000">{{ v.adult_names }}</textarea></label>
+    <label>Number of kiddies <input name="kids" type="number" min="0" max="99" required value="{{ v.kids or 0 }}"></label>
+    <label>Kiddies’ names (one per line) <textarea name="kid_names" rows="3" maxlength="1000">{{ v.kid_names }}</textarea></label>
+    <label>Email address <input name="email" type="email" required maxlength="150" value="{{ v.email }}"></label>
+    <label>Church name (if not Christ Embassy) <input name="church" maxlength="100" value="{{ v.church }}" placeholder="Christ Embassy"></label>
+    <button>Register attendance</button>
+  </form>
+</div>
+{% endblock %}
